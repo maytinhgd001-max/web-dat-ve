@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đặt vé giải đấu</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #0f172a;
+      color: white;
+    }
+    header {
+      background: #1e293b;
+      padding: 15px;
+      text-align: center;
+    }
+    nav button {
+      margin: 5px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .container {
+      padding: 20px;
+    }
+    input, select {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      width: 250px;
+    }
+    button {
+      padding: 10px;
+      background: #22c55e;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+    img {
+      max-width: 300px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 Đặt vé giải đấu 🔥</h1>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('book')">Đặt vé</button>
+    <button onclick="showPage('admin')">BTC Login</button>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- HOME -->
+  <div id="home">
+    <h2>Thông tin giải đấu</h2>
+    <p id="fighters">Chưa có thông tin</p>
+    <img id="eventImage" src="" alt="">
+  </div>
+
+  <!-- BOOKING -->
+  <div id="book" class="hidden">
+    <h2>Đặt vé</h2>
+    <input type="text" id="phone" placeholder="Số điện thoại">
+    <input type="email" id="email" placeholder="Gmail">
+    <select id="seat">
+      <option>VIP</option>
+      <option>Thường</option>
+    </select>
+    <input type="number" id="quantity" placeholder="Số lượng vé">
+    <button onclick="bookTicket()">Đặt vé</button>
+    <p id="result"></p>
+  </div>
+
+  <!-- ADMIN LOGIN -->
+  <div id="admin" class="hidden">
+    <h2>BTC đăng nhập</h2>
+    <input type="text" id="adminUser" placeholder="User">
+    <input type="password" id="adminPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+
+    <div id="adminPanel" class="hidden">
+      <h3>Quản lý</h3>
+
+      <input type="text" id="fightersInput" placeholder="Tên người thi đấu">
+      <input type="number" id="ticketLimit" placeholder="Số vé tối đa">
+      <input type="text" id="imageURL" placeholder="Link ảnh">
+
+      <button onclick="updateInfo()">Cập nhật</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll(".container > div").forEach(div => {
+      div.classList.add("hidden");
+    });
+    document.getElementById(page).classList.remove("hidden");
+  }
+
+  function bookTicket() {
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let quantity = document.getElementById("quantity").value;
+
+    if (!phone || !email || !quantity) {
+      document.getElementById("result").innerText = "❌ Nhập thiếu thông tin!";
+      return;
+    }
+
+    document.getElementById("result").innerText = "✅ Đặt vé thành công!";
+  }
+
+  function login() {
+    let user = document.getElementById("adminUser").value;
+    let pass = document.getElementById("adminPass").value;
+
+    if (user === "admin" && pass === "123") {
+      document.getElementById("adminPanel").classList.remove("hidden");
+      alert("Đăng nhập thành công");
+    } else {
+      alert("Sai tài khoản");
+    }
+  }
+
+  function updateInfo() {
+    let fighters = document.getElementById("fightersInput").value;
+    let img = document.getElementById("imageURL").value;
+
+    document.getElementById("fighters").innerText = fighters;
+    document.getElementById("eventImage").src = img;
+
+    alert("Đã cập nhật!");
+  }
+</script>
+
+</body>
+</html>
